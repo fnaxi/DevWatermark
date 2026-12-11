@@ -38,7 +38,7 @@ void UDevWatermarkWidget::NativeConstruct()
 	
 	if (BuildName)
 	{
-		if (Settings.IsValid() && Settings->bShowBuildName)
+		if (Settings.IsValid() && Settings->BuildNameBehavior != EDevWatermarkBuildNameMode::HideInEditor)
 		{
 			BuildName->SetText( FText::FromString(GetBuildName()) );
 			BuildName->SetVisibility(ESlateVisibility::HitTestInvisible);
@@ -198,7 +198,7 @@ FString UDevWatermarkWidget::GetWatermarkText() const
 	const FString UserID = (PlayerController && PlayerController->PlayerState) ? PlayerController->PlayerState->GetPlayerName() : TEXT("??");
 	const FString UserName = FPlatformProcess::UserName();
 	const FString WatermarkText = FString::Printf(TEXT("%s/%s"), *UserName, *UserID);
-
+	
 	return WatermarkText;
 #endif
 }
@@ -226,8 +226,8 @@ FString UDevWatermarkWidget::GetBuildName() const
 {
 	const FDevWatermarkModule* WatermarkModule = FModuleManager::Get().GetModulePtr<FDevWatermarkModule>(TEXT("DevWatermark"));
 
-	if (Settings->BuildNameBehavior == EDevWatermarkBuildNameMode::AlwaysShowWorkInProgress ||
-		(WITH_EDITOR && Settings->BuildNameBehavior == EDevWatermarkBuildNameMode::ShowWorkInProgressOnlyInEditor))
+	if (Settings->BuildNameBehavior == EDevWatermarkBuildNameMode::ShowWorkInProgress ||
+		(WITH_EDITOR && Settings->BuildNameBehavior == EDevWatermarkBuildNameMode::ShowWorkInProgressInEditor))
 	{
 		return Settings->WorkInProgressText;
 	}

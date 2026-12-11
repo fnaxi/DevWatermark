@@ -9,9 +9,10 @@
 UENUM()
 enum class EDevWatermarkBuildNameMode
 {
-	Default,
-	AlwaysShowWorkInProgress,
-	ShowWorkInProgressOnlyInEditor
+	AlwaysShow,
+	HideInEditor,
+	ShowWorkInProgress,
+	ShowWorkInProgressInEditor
 };
 
 /**
@@ -33,7 +34,7 @@ public:
 	FSlateFontInfo Font;
 	
 	UPROPERTY(Config, EditAnywhere, Category = "Watermark")
-	FLinearColor Color = FLinearColor(1.f, 1.f, 1.f, 0.2f);
+	FLinearColor Color = FLinearColor(1.f, 1.f, 1.f, 0.125f);
 
 	UPROPERTY(Config, EditAnywhere, Category = "Watermark", meta = (ClampMin=1, ClampMax=20))
 	int16 Num = 9;
@@ -42,18 +43,15 @@ public:
 	float UpdateTime = 3.f;
 	
 	UPROPERTY(Config, EditAnywhere, Category = "Watermark", meta = (ClampMin=0, ClampMax=256))
-	float ClipX = 16.f;
+	float ClipX = 128.f;
 	
 	UPROPERTY(Config, EditAnywhere, Category = "Watermark", meta = (ClampMin=0, ClampMax=256))
-	float ClipY = 16.f;
-
+	float ClipY = 96.f;
+	
 	
 	UPROPERTY(Config, EditAnywhere, Category = "Build Name")
-	bool bShowBuildName = true;
-	
-	UPROPERTY(Config, EditAnywhere, Category = "Build Name", meta = (EditCondition=bShowBuildName))
-	EDevWatermarkBuildNameMode BuildNameBehavior = EDevWatermarkBuildNameMode::Default;
+	EDevWatermarkBuildNameMode BuildNameBehavior = EDevWatermarkBuildNameMode::HideInEditor;
 
-	UPROPERTY(Config, EditAnywhere, Category = "Build Name", meta = (EditCondition=bShowBuildName))
+	UPROPERTY(Config, EditAnywhere, Category = "Build Name")
 	FString WorkInProgressText = TEXT("Work in Progress. Subject to change");
 };
